@@ -2,6 +2,7 @@ import json
 import time
 import sys
 import pandas as pd
+import os
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -239,6 +240,11 @@ print(f"Extracted {len(df)} valid records")
 # =========================
 # 7. SAVE CSV
 # =========================
+
+# Ensure output directory exists
+output_dir = os.path.dirname(output)
+os.makedirs(output_dir, exist_ok=True)
+
 df.to_csv(output, index=False)
 
 print(f"Data saved to {output}")
