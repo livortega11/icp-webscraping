@@ -1,0 +1,8 @@
+{
+  "base_url": "https://www.amazon.com/?language=en_US",
+  "url": "https://www.amazon.com/s?k=smartphones&language=en_US",
+  "output": "data/raw/smartphones_amazon.csv",
+  "source": "Amazon",
+  "category": "smartphones",
+  "zip_code": "33101"
+}
