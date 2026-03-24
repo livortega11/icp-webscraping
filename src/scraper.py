@@ -69,10 +69,13 @@ try:
     driver.find_element(By.ID, "nav-global-location-popover-link").click()
     time.sleep(2)
 
+
     zip_box = driver.find_element(By.ID, "GLUXZipUpdateInput")
     zip_box.clear()
-    zip_box.send_keys("33101")  # Miami
-
+    zip_code = config.get("zip_code")
+    if zip_code:
+        zip_box.send_keys(zip_code)
+    
     driver.find_element(By.ID, "GLUXZipUpdate").click()
     time.sleep(3)
 
@@ -128,8 +131,16 @@ while True:
             # NAME & PRICE
             # -------------------------
             name = p.find_element(By.CSS_SELECTOR, "h2").get_attribute("aria-label")
-            price = p.find_element(By.CSS_SELECTOR, "span.a-price").text
-            
+            price = None
+
+            whole = p.find_elements(By.CSS_SELECTOR, "span.a-price-whole")
+            fraction = p.find_elements(By.CSS_SELECTOR, "span.a-price-fraction")
+
+            if whole:
+                price = whole[0].text
+
+                if fraction:
+                    price = price + "." + fraction[0].text
             # -------------------------
             # EXTRA FEATURES
             # -------------------------
@@ -200,6 +211,7 @@ while True:
                 "brand": brand,
                 "source": source,
                 "category": category,
+                "zip_code": zip_code,
                 "date": pd.Timestamp.today().strftime("%Y-%m-%d")
             })
 
