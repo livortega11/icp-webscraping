@@ -135,47 +135,38 @@ while True:
             # -------------------------
 
             brand = None
-            screen_size = None
+            display_size = None
             memory = None
             color = None
 
             try:
-                specs = p.find_elements(By.CSS_SELECTOR, "div.puisg-col-inner")
+                label_elements = p.find_elements(By.XPATH, ".//span[@class='a-color-secondary']")
 
-                for s in specs:
+                for lbl in label_elements:
                     try:
-                        label = s.find_element(By.CSS_SELECTOR, "span.a-color-secondary").text.lower()
-                        value = s.find_element(By.CSS_SELECTOR, "span.a-text-bold").text.lower()
-                        mapping = {
-                            "screen size": "screen_size",
-                            "tamaño de pantalla": "screen_size",
+                        label_text = lbl.text.strip().lower()
 
-                            "memory": "memory",
-                            "memoria": "memory",
+                        value_element = lbl.find_element(
+                            By.XPATH,
+                            "./following::span[@class='a-text-bold'][1]"
+                        )
 
-                            "color": "color",
+                        value_text = value_element.text.strip().lower()
 
-                            "brand": "brand",
-                            "marca": "brand"
-                        }
+                        if "display size" in label_text:
+                            display_size = value_text
 
-                        key = mapping.get(label.strip().lower())
+                        elif "memory" in label_text:
+                            memory = value_text
 
-                        if key == "screen_size":
-                            screen_size = value
+                        elif "color" in label_text:
+                            color = value_text
 
-                        elif key == "memory":
-                            memory = value
-
-                        elif key == "color":
-                            color = value
-
-                        elif key == "brand":
-                            brand = value
+                        elif "brand" in label_text:
+                            brand = value_text
 
                     except:
                         continue
-
             except:
                 pass
             # -------------------------
@@ -203,7 +194,7 @@ while True:
             data.append({
                 "product": name,
                 "price": price,
-                "screen_size": screen_size,
+                "display_size": display_size,
                 "memory": memory,
                 "color": color,
                 "brand": brand,
@@ -212,8 +203,8 @@ while True:
                 "date": pd.Timestamp.today().strftime("%Y-%m-%d")
             })
 
-        except:
-            continue
+        except Exception as e:
+            print("ERROR:", e)
 
     # 🔥 DETECTAR FIN
     try:
