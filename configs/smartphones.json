@@ -4,5 +4,6 @@
   "output": "data/raw/smartphones_amazon.csv",
   "source": "Amazon",
   "category": "smartphones",
+  "country": "USA",
   "zip_code": "33101"
 }

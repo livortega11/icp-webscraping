@@ -63,13 +63,13 @@ print("Opening page...")
 # Ir primero a Amazon home
 driver.get("https://www.amazon.com")
 time.sleep(3)
-
+country = config.get("country")
 # Abrir selector de ubicación
 try:
     driver.find_element(By.ID, "nav-global-location-popover-link").click()
     time.sleep(2)
 
-
+    
     zip_box = driver.find_element(By.ID, "GLUXZipUpdateInput")
     zip_box.clear()
     zip_code = config.get("zip_code")
@@ -211,6 +211,7 @@ while True:
                 "brand": brand,
                 "source": source,
                 "category": category,
+                "country": country,
                 "zip_code": zip_code,
                 "date": pd.Timestamp.today().strftime("%Y-%m-%d")
             })
